@@ -11,7 +11,7 @@ add_executable(CoolVulkanApp
 target_compile_features(CoolVulkanApp PUBLIC cxx_std_23)
 
 target_compile_options(CoolVulkanApp
-	PRIVATE
+	PUBLIC
 	$<$<OR:$<CXX_COMPILER_ID:AppleClang>,$<CXX_COMPILER_ID:GNU>,$<CXX_COMPILER_ID:Clang>>:
 		-Wall
 		-Wextra
@@ -22,6 +22,7 @@ target_compile_options(CoolVulkanApp
 		/WX
 		/permissive-
 		/Zc:preprocessor # Enable preprocessor compliance
+		#/fsanitize=address
 	>
 )
 
