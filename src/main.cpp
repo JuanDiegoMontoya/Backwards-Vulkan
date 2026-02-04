@@ -37,15 +37,14 @@ void main()
 )";
 
   template<typename T>
-  [[nodiscard]] T* ToPtr(T v)
+  [[nodiscard]] T* ToPtr(T&& v)
   {
     return &v;
   }
 
   std::vector<uint32_t> CompileShader(const char* shader)
   {
-    auto compiler = shaderc::Compiler();
-    auto result = compiler.CompileGlslToSpv(std::string(shader), shaderc_compute_shader, "");
+    auto result = shaderc::Compiler().CompileGlslToSpv(std::string(shader), shaderc_compute_shader, "");
     if (result.GetNumErrors() != 0)
     {
       std::println("Error compiling shader: {}", result.GetErrorMessage());
@@ -59,7 +58,7 @@ void main()
   {
     if (result != VK_SUCCESS)
     {
-      //throw std::runtime_error("Result was not VK_SUCCESS");
+      throw std::runtime_error("Result was not VK_SUCCESS");
     }
   }
 } // namespace
@@ -281,7 +280,7 @@ int main()
   float* pFloat = static_cast<float*>(mappedMemory);
   *pFloat = 1.0f;
 
-  [[maybe_unused]] const auto deviceAddress = vkGetBufferDeviceAddress(device,
+  const auto deviceAddress = vkGetBufferDeviceAddress(device,
     ToPtr(VkBufferDeviceAddressInfo{
       .sType  = VK_STRUCTURE_TYPE_BUFFER_DEVICE_ADDRESS_INFO,
       .buffer = buffer,
